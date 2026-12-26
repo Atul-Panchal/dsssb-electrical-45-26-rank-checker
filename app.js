@@ -4,8 +4,8 @@
   2) The database must have the candidates table, public SELECT policy,
      and submit_candidate RPC function created using the setup SQL.
 */
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
+const SUPABASE_URL = "https://jbwvgkgfysinuuhuivot.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_cZoDhvSF523dHZsiMSBrwQ_uC-nrGU3";
 
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = "dsssb_electrical_45_26_submission";
