@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Community-submitted rank estimate for DSSSB Electrical Overseer / Electrical Inspector, post code 45/26.">
+  <title>DSSSB Electrical 45/26 Rank Checker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">DSSSB · POST CODE 45/26</p>
+      <h1>Electrical Overseer / Electrical Inspector</h1>
+      <p class="sub">Community Rank Checker</p>
+      <p class="notice">Unofficial estimate based only on candidates who submit their scores. This is not a DSSSB merit list or an official result.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-label="Leaderboard statistics">
+      <article class="stat"><span>Total submissions</span><strong id="total-count">—</strong></article>
+      <article class="stat"><span>Highest marks</span><strong id="highest-score">—</strong></article>
+      <article class="stat"><span>Scored 165+</span><strong id="above-165">—</strong></article>
+      <article class="stat"><span>Scored 150+</span><strong id="above-150">—</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow">PARTICIPATE</p><h2>Submit your score</h2></div>
+        <span class="pill">Maximum 200 marks</span>
+      </div>
+      <form id="score-form">
+        <div class="form-grid">
+          <label>Candidate name
+            <input id="candidate-name" maxlength="80" required placeholder="Enter name shown on leaderboard">
+          </label>
+          <label>Category
+            <select id="category" required>
+              <option value="">Select category</option>
+              <option>UR</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option>
+            </select>
+          </label>
+          <label>Marks (out of 200)
+            <input id="marks" type="number" min="0" max="200" step="0.01" required placeholder="e.g. 112.50">
+          </label>
+        </div>
+        <p class="hint">Enter your final score after applying the applicable negative marking. Do not enter a guessed score.</p>
+        <div class="actions">
+          <button id="submit-button" type="submit">Submit score</button>
+          <button id="edit-button" class="secondary" type="button" hidden>Edit my saved submission</button>
+        </div>
+        <p id="form-message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><p class="eyebrow">LIVE COMMUNITY DATA</p><h2>Leaderboard</h2></div>
+        <button id="refresh-button" class="secondary" type="button">Refresh</button>
+      </div>
+      <div class="filters">
+        <label class="search-label">Search candidate
+          <input id="search" type="search" placeholder="Search by name">
+        </label>
+        <label>Category
+          <select id="category-filter">
+            <option value="ALL">All categories</option>
+            <option>UR</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Overall rank</th><th>Candidate</th><th>Category</th><th>Marks</th><th>Category rank</th></tr></thead>
+          <tbody id="leaderboard-body"><tr><td colspan="5" class="empty">Loading leaderboard…</td></tr></tbody>
+        </table>
+      </div>
+      <p id="leaderboard-message" class="hint"></p>
+    </section>
+
+    <footer>
+      <p><strong>Important:</strong> Ranks are calculated from voluntary submissions only. The sample may be incomplete, self-reported, duplicated across different identities, or inaccurate. Tie ranks are shared. This tool is not affiliated with DSSSB.</p>
+      <p>Do not submit roll numbers, phone numbers, email addresses, or other sensitive personal information.</p>
+    </footer>
+  </main>
+</body>
+</html>
